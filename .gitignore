@@ -1,0 +1,21 @@
+# Build output
+**/bin/
+**/obj/
+**/out/
+
+# IDE
+.vs/
+.idea/
+*.user
+*.suo
+
+# Local application data and media caches
+*.db
+*.db-shm
+*.db-wal
+app-data/
+media-cache/
+
+# Operating systems
+.DS_Store
+Thumbs.db
