@@ -19,3 +19,17 @@ When a feature depends on Windows APIs or physical display hardware, keep its im
 ## Phase 1 limits
 
 The current dashboard is an application foundation only. It has no media engine, database, scheduler, screen output, or live-playout capability yet. The interface states that output is not configured and distinguishes planned modules from available foundation features.
+
+## Mobile remote-control scope
+
+Mobile Remote Control is Phase 13. Its implementation is not active in the current repository state.
+
+The Android client and Windows remote host must remain separate from the desktop playout modules:
+
+- Android source and build configuration belong outside the WPF solution, for example in `mobile/AICAST.Remote.Android`.
+- The Windows host is a dedicated remote-control service project that calls real Phase 7, 8 and 9 module services.
+- A mobile status screen cannot be marked live unless the Windows engine has acknowledged and published the current state.
+- A mobile play, pause, resume, stop, template or blank/restore command cannot be marked successful until the engine/output adapter confirms it.
+- A VPN, API, or phone outage must not trigger an automatic restore or stop. The operator uses clear local controls on the Windows machine.
+
+Before implementation, use the [Mobile Remote Control technical plan](mobile-remote-control.md) for the complete architecture, security, confirmation, testing and phase integration requirements.

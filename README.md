@@ -4,11 +4,11 @@ AICAST is a modular Windows WPF foundation for professional stadium and broadcas
 
 The solution targets .NET 10 LTS.
 
-## Phase 1, Phase 2, and Phase 3
+## Completed phases
 
 Phase 1 created the solution structure, shared module navigation catalogue, dark control-room dashboard, and Windows CI build. Phase 2 added a SQLite-backed media library with recursive folder import, metadata, search/filter, categories, missing-file checks, and safe library-only rename/removal. Phase 3 adds saved playlists, ordering, repeat/transition settings, and JSON import/export connected to that library. See the [Media Manager guide](documentation/media-manager.md) and [Playlist Manager guide](documentation/playlist-manager.md).
 
-Live playout, video playback, and screen output are not implemented; playlist repeat and transition settings are configuration for the future Playout Engine only.
+Live playout, video playback, and screen output are not implemented; playlist repeat and transition settings are configuration for the future Preview and Program Engine and Live Playout Engine only.
 
 See [the architecture overview](documentation/architecture.md) and [mobile development workflow](documentation/mobile-development.md).
 
@@ -31,4 +31,22 @@ The test projects target .NET 10. If a Codespace has only a newer runtime instal
 
 ## Roadmap
 
-The implementation sequence follows the project brief: dashboard foundation; media and playback; playlists; Excel run orders; templates; scheduler; live playout; screen/output management; layers and rendering; reporting and reliability; deployment; then, in a future phase only, AI integration.
+The approved implementation sequence is:
+
+| Phase | Delivery |
+| --- | --- |
+| 1 | Foundation, solution structure, dashboard and navigation |
+| 2 | Media Manager |
+| 3 | Playlist Manager |
+| 4 | Excel Run Order Import |
+| 5 | Advertisement Scheduler |
+| 6 | Template Designer |
+| 7 | Preview and Program Engine |
+| 8 | LED Screen Management |
+| 9 | Live Playout Engine |
+| 10 | Reporting and Playback History |
+| 11 | AI Assistant |
+| 12 | Final Windows Validation |
+| 13 | Mobile Remote Control |
+
+The completed Phase 1–3 modules remain unchanged unless a later phase requires an explicit integration contract. Mobile remote control is documented in the [Mobile Remote Control technical plan](documentation/mobile-remote-control.md). It will integrate with the real Preview and Program Engine, LED Screen Manager, Live Playout Engine and AI Assistant; it will not implement or simulate playback.
