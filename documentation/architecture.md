@@ -26,11 +26,11 @@
 | `AICAST.Reporting` | Playback history and report export |
 | `AICAST.Desktop` | Windows WPF application shell and operator interface |
 
-The module libraries target .NET 10 and depend on `AICAST.Core`, not the desktop project. Windows-only implementations will be isolated in the desktop/infrastructure boundary or dedicated Windows-targeted adapters. This keeps domain logic buildable in Codespaces while Windows device behavior is validated on Windows.
+The feature libraries target .NET 10 and depend on `AICAST.Core`, not the desktop project. `AICAST.Database` references `AICAST.Media` to implement its repository contract; the media domain does not depend on database or WPF code. `AICAST.Desktop` composes those services. Windows-only implementations remain at the desktop/infrastructure boundary or in dedicated Windows-targeted adapters. This keeps domain logic buildable in Codespaces while Windows device behavior is validated on Windows.
 
 ## Phased implementation
 
-The first release establishes the solution, shared navigation catalogue, dark WPF shell, project boundaries, and Windows CI build. The dashboard identifies modules as planned rather than implying unavailable functionality is operational. Feature modules should be implemented in the order specified in the project brief; add focused tests with each behavior. DirectX, display enumeration, and actual video output require Windows hardware validation and are not represented as working in Phase 1.
+Phase 1 established the solution, shared navigation catalogue, dark WPF shell, project boundaries, and Windows CI build. Phase 2 implements the media catalogue in `AICAST.Media`, stores records with `AICAST.Database`, and presents the workflow through a dedicated WPF view. The service and repository contracts keep business rules testable without WPF. Later modules remain planned. DirectX, display enumeration, and actual video output require Windows and hardware validation and are not represented as working.
 
 ## Future AI boundary
 

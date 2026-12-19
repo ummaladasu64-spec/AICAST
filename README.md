@@ -4,9 +4,11 @@ AICAST is a modular Windows WPF foundation for professional stadium and broadcas
 
 The solution targets .NET 10 LTS.
 
-## Phase 1
+## Phase 1 and Phase 2
 
-This phase creates the solution structure, shared module navigation catalogue, dark control-room dashboard, and a Windows CI build. The dashboard shows the planned workspaces and accurately marks unimplemented modules and program output as not configured. It does not play media or send output to a display.
+Phase 1 created the solution structure, shared module navigation catalogue, dark control-room dashboard, and Windows CI build. Phase 2 adds a working media library with SQLite persistence, recursive folder import, metadata, search/filter, categories, missing-file checks, and safe library-only rename/removal. See [the Media Manager guide](documentation/media-manager.md).
+
+Live playout, video playback, and screen output are not implemented.
 
 See [the architecture overview](documentation/architecture.md) and [mobile development workflow](documentation/mobile-development.md).
 
@@ -20,9 +22,12 @@ From a Codespaces terminal:
 
 ```sh
 dotnet build AICAST.sln
+dotnet test AICAST.sln
 ```
 
 WPF runs only on Windows. The repository's Windows Actions workflow builds the solution on each push and pull request. Linux builds may need to download the Windows Desktop reference pack; display, DirectX, and hardware testing must wait for Windows.
+
+The test projects target .NET 10. If a Codespace has only a newer runtime installed, run `DOTNET_ROLL_FORWARD=Major dotnet test AICAST.sln` or install the .NET 10 runtime.
 
 ## Roadmap
 
