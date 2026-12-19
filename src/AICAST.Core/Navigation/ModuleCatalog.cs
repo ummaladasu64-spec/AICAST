@@ -6,7 +6,7 @@ public static class ModuleCatalog
     [
         new("dashboard", "Dashboard", "Operational overview and system readiness.", 1),
         new("media", "Media Manager", "Import, inspect, organise, and validate media.", 2),
-        new("playlists", "Playlist Manager", "Build and manage ordered playback lists.", 3),
+        new("playlists", "Playlist Manager", "Build, order, and save event playlists.", 3),
         new("run-orders", "Run Order Manager", "Import and validate event run orders.", 4),
         new("templates", "Template Designer", "Create reusable event and sponsor graphics.", 5),
         new("scheduler", "Scheduler", "Plan deterministic, time-based playback.", 6),

@@ -1,0 +1,534 @@
+<UserControl x:Class="AICAST.Desktop.Views.PlaylistManagerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:AICAST.Desktop.Converters"
+             Background="{StaticResource AppBackgroundBrush}">
+  <UserControl.Resources>
+    <converters:MediaThumbnailConverter x:Key="MediaThumbnailConverter" />
+    <converters:EnumEqualsConverter x:Key="EnumEqualsConverter" />
+    <Style x:Key="ToolButtonStyle" TargetType="Button">
+      <Setter Property="Background" Value="#202833" />
+      <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource PanelBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Padding" Value="10,7" />
+      <Setter Property="Margin" Value="0,0,6,0" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="#10151C" />
+      <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource PanelBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Padding" Value="8,6" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+  </UserControl.Resources>
+
+  <Grid Margin="24,22,24,24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <DockPanel Margin="0,0,0,16">
+      <StackPanel>
+        <TextBlock Text="PHASE 3  /  PLAYLIST WORKSPACE"
+                   Foreground="{StaticResource AccentBrush}"
+                   FontSize="10"
+                   FontWeight="Bold" />
+        <TextBlock Text="Playlist Manager" FontSize="25" FontWeight="SemiBold" Margin="0,5,0,0" />
+        <TextBlock Text="Build, order and save event content lists. This workspace does not play media."
+                   Foreground="{StaticResource SecondaryTextBrush}"
+                   FontSize="11"
+                   Margin="0,4,0,0" />
+      </StackPanel>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+        <TextBlock Text="PLAYBACK  ·  CONFIGURATION ONLY"
+                   Foreground="{StaticResource SecondaryTextBrush}"
+                   FontSize="9"
+                   FontWeight="Bold"
+                   VerticalAlignment="Center"
+                   Margin="0,0,12,0" />
+        <Button Content="Import playlist…" Style="{StaticResource ToolButtonStyle}" IsEnabled="{Binding IsIdle}" Click="ImportPlaylist_Click" />
+        <Button Content="Export selected…" Style="{StaticResource ToolButtonStyle}" IsEnabled="{Binding CanExportSelectedPlaylist}" Click="ExportPlaylist_Click" />
+        <Button Content="Scan library" Style="{StaticResource ToolButtonStyle}" Command="{Binding RefreshCommand}" Margin="0" />
+      </StackPanel>
+    </DockPanel>
+
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="225" />
+        <ColumnDefinition Width="330" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <Border Grid.Column="0"
+              Background="{StaticResource PanelBrush}"
+              BorderBrush="{StaticResource PanelBorderBrush}"
+              BorderThickness="1"
+              CornerRadius="8"
+              Padding="12"
+              Margin="0,0,10,0">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <DockPanel Margin="0,0,0,10">
+            <TextBlock Text="PLAYLISTS" FontSize="11" FontWeight="Bold" />
+            <TextBlock DockPanel.Dock="Right"
+                       Text="{Binding Playlists.Count, StringFormat={}{0} total}"
+                       Foreground="{StaticResource SecondaryTextBrush}"
+                       FontSize="10" />
+          </DockPanel>
+          <TextBox Grid.Row="1"
+                   Text="{Binding PlaylistName, UpdateSourceTrigger=PropertyChanged}"
+                   ToolTip="Enter a new playlist name, or select a playlist to edit its name"
+                   Margin="0,0,0,8" />
+          <UniformGrid Grid.Row="2" Columns="2" Margin="0,0,0,8">
+            <Button Content="Create" Style="{StaticResource ToolButtonStyle}" Command="{Binding CreatePlaylistCommand}" />
+            <Button Content="Rename" Style="{StaticResource ToolButtonStyle}" Command="{Binding RenamePlaylistCommand}" Margin="0,0,0,0" />
+            <Button Content="Duplicate" Style="{StaticResource ToolButtonStyle}" Command="{Binding DuplicatePlaylistCommand}" Margin="0,0,6,0" />
+            <Button Content="Delete" Style="{StaticResource ToolButtonStyle}" IsEnabled="{Binding CanDeleteSelectedPlaylist}" Click="DeletePlaylist_Click" Margin="0" />
+          </UniformGrid>
+          <ListBox Grid.Row="3"
+                   ItemsSource="{Binding Playlists}"
+                   SelectedItem="{Binding SelectedPlaylist, Mode=TwoWay}"
+                   Background="Transparent"
+                   Foreground="{StaticResource PrimaryTextBrush}"
+                   BorderThickness="0"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemContainerStyle>
+              <Style TargetType="ListBoxItem">
+                <Setter Property="Padding" Value="9" />
+                <Setter Property="Margin" Value="0,0,0,5" />
+                <Setter Property="Background" Value="#1B222C" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Template">
+                  <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                      <Border x:Name="PlaylistCard"
+                              Background="{TemplateBinding Background}"
+                              BorderBrush="{StaticResource PanelBorderBrush}"
+                              BorderThickness="1"
+                              CornerRadius="6"
+                              Padding="{TemplateBinding Padding}">
+                        <ContentPresenter />
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                          <Setter TargetName="PlaylistCard" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                          <Setter TargetName="PlaylistCard" Property="Background" Value="#202D3A" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                          <Setter TargetName="PlaylistCard" Property="Background" Value="#222D39" />
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Setter.Value>
+                </Setter>
+              </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <StackPanel>
+                  <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Text="{Binding Items.Count, StringFormat={}{0} items}"
+                             Foreground="{StaticResource SecondaryTextBrush}"
+                             FontSize="10"
+                             Margin="0,4,0,0" />
+                  <TextBlock Text="{Binding DurationDisplay}"
+                             Foreground="{StaticResource AccentBrush}"
+                             FontSize="10"
+                             Margin="0,2,0,0" />
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <TextBlock Grid.Row="4"
+                     Text="Playlists store references to your media library. Deleting a playlist never deletes source files."
+                     Foreground="{StaticResource SecondaryTextBrush}"
+                     FontSize="9"
+                     TextWrapping="Wrap"
+                     Margin="0,8,0,0" />
+        </Grid>
+      </Border>
+
+      <Border Grid.Column="1"
+              Background="{StaticResource PanelBrush}"
+              BorderBrush="{StaticResource PanelBorderBrush}"
+              BorderThickness="1"
+              CornerRadius="8"
+              Padding="12"
+              Margin="0,0,10,0">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <DockPanel Margin="0,0,0,4">
+            <TextBlock Text="MEDIA LIBRARY" FontSize="11" FontWeight="Bold" />
+            <TextBlock DockPanel.Dock="Right"
+                       Text="{Binding AvailableMedia.Count, StringFormat={}{0} items}"
+                       Foreground="{StaticResource SecondaryTextBrush}"
+                       FontSize="10" />
+          </DockPanel>
+          <TextBox Grid.Row="1"
+                   Text="{Binding MediaSearchText, UpdateSourceTrigger=PropertyChanged}"
+                   ToolTip="Search media title, category or path"
+                   Margin="0,5,0,9" />
+          <ListBox x:Name="AvailableMediaList"
+                   Grid.Row="2"
+                   ItemsSource="{Binding AvailableMediaView}"
+                   IsEnabled="{Binding IsIdle}"
+                   SelectionMode="Extended"
+                   Background="Transparent"
+                   Foreground="{StaticResource PrimaryTextBrush}"
+                   BorderThickness="0"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemContainerStyle>
+              <Style TargetType="ListBoxItem">
+                <Setter Property="Padding" Value="5" />
+                <Setter Property="Margin" Value="0,0,0,3" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Background" Value="Transparent" />
+                <Style.Triggers>
+                  <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#26394A" />
+                  </Trigger>
+                </Style.Triggers>
+              </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <Grid Margin="2">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="58" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Border Width="50" Height="38" Background="#10151C" CornerRadius="3">
+                    <Image Source="{Binding ThumbnailPath, Converter={StaticResource MediaThumbnailConverter}}" Stretch="UniformToFill" />
+                  </Border>
+                  <StackPanel Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding DisplayName}" FontSize="11" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding Kind}" Foreground="{StaticResource SecondaryTextBrush}" FontSize="9" />
+                    <TextBlock Text="{Binding DurationDisplay, StringFormat=Duration  ·  {0}}"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               FontSize="9"
+                               ToolTip="{Binding MetadataWarning}" />
+                    <TextBlock Text="{Binding Format, StringFormat=Format  ·  {0}}"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               FontSize="9" />
+                    <TextBlock Text="{Binding ResolutionDisplay}" Foreground="{StaticResource SecondaryTextBrush}" FontSize="9" />
+                    <TextBlock Text="{Binding AvailabilityDisplay}" Foreground="{StaticResource AccentBrush}" FontSize="8">
+                      <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                          <Setter Property="Visibility" Value="Collapsed" />
+                          <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsMissing}" Value="True">
+                              <Setter Property="Visibility" Value="Visible" />
+                              <Setter Property="Foreground" Value="#FF8993" />
+                            </DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </TextBlock.Style>
+                    </TextBlock>
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <Button Grid.Row="3"
+                  Content="Add selected media →"
+                  Style="{StaticResource ToolButtonStyle}"
+                  IsEnabled="{Binding CanAddSelectedMedia}"
+                  Click="AddSelectedMedia_Click"
+                  Margin="0,9,0,0" />
+        </Grid>
+      </Border>
+
+      <Grid Grid.Column="2">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Background="{StaticResource PanelBrush}"
+                BorderBrush="{StaticResource PanelBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <DockPanel Margin="0,0,0,9">
+              <StackPanel>
+                <TextBlock Text="{Binding SelectedPlaylist.Name, TargetNullValue=Select a playlist}"
+                           FontSize="15"
+                           FontWeight="SemiBold"
+                           TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding PlaylistDurationDisplay, StringFormat=TOTAL DURATION  ·  {0}}"
+                           Foreground="{StaticResource SecondaryTextBrush}"
+                           FontSize="9"
+                           Margin="0,3,0,0" />
+              </StackPanel>
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="↑" Width="32" Style="{StaticResource ToolButtonStyle}" Command="{Binding MoveItemUpCommand}" ToolTip="Move selected item up" />
+                <Button Content="↓" Width="32" Style="{StaticResource ToolButtonStyle}" Command="{Binding MoveItemDownCommand}" ToolTip="Move selected item down" />
+                <Button Content="Remove item" Style="{StaticResource ToolButtonStyle}" Command="{Binding RemoveItemCommand}" Margin="0" />
+              </StackPanel>
+            </DockPanel>
+            <Border Grid.Row="1" Background="#141B24" CornerRadius="5" Padding="9" Margin="0,0,0,8">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="70" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <CheckBox Content="Loop playlist"
+                          IsChecked="{Binding IsLooping}"
+                          Foreground="{StaticResource PrimaryTextBrush}"
+                          FontSize="10"
+                          VerticalAlignment="Center"
+                          Margin="0,0,12,0" />
+                <TextBlock Grid.Column="1"
+                           Text="TOTAL PLAYS"
+                           Foreground="{StaticResource SecondaryTextBrush}"
+                           FontSize="9"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           Margin="0,0,6,0" />
+                <TextBox Grid.Column="2"
+                         Text="{Binding RepeatCountText, UpdateSourceTrigger=PropertyChanged}"
+                         ToolTip="Blank means unlimited repeats when looping is enabled"
+                         IsEnabled="{Binding IsLooping}"
+                         Padding="5,3"
+                         Margin="0,0,8,0" />
+                <TextBlock Grid.Column="3"
+                           Text="{Binding SelectedPlaylist.RepeatCount, StringFormat={}{0} plays saved}"
+                           Foreground="{StaticResource SecondaryTextBrush}"
+                           FontSize="9"
+                           VerticalAlignment="Center"
+                           Margin="0,0,8,0" />
+                <Button Grid.Column="4"
+                        Content="Save playback settings"
+                        Style="{StaticResource ToolButtonStyle}"
+                        Command="{Binding SavePlaylistSettingsCommand}"
+                        Margin="0" />
+              </Grid>
+            </Border>
+            <DataGrid x:Name="PlaylistItemsGrid"
+                      Grid.Row="2"
+                      ItemsSource="{Binding PlaylistItems}"
+                      SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                      IsEnabled="{Binding IsIdle}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      CanUserReorderColumns="False"
+                      CanUserResizeRows="False"
+                      SelectionMode="Single"
+                      SelectionUnit="FullRow"
+                      AllowDrop="True"
+                      PreviewMouseLeftButtonDown="PlaylistItem_MouseLeftButtonDown"
+                      PreviewMouseMove="PlaylistItem_MouseMove"
+                      Drop="PlaylistItems_Drop"
+                      DragOver="PlaylistItems_DragOver"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      Background="{StaticResource PanelBrush}"
+                      Foreground="{StaticResource PrimaryTextBrush}"
+                      BorderBrush="{StaticResource PanelBorderBrush}"
+                      RowBackground="#171D26"
+                      AlternatingRowBackground="#1A212B"
+                      HorizontalGridLinesBrush="#27313D"
+                      VerticalGridLinesBrush="Transparent"
+                      RowHeight="56">
+              <DataGrid.Resources>
+                <Style TargetType="DataGridColumnHeader">
+                  <Setter Property="Background" Value="#202833" />
+                  <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+                  <Setter Property="FontWeight" Value="SemiBold" />
+                  <Setter Property="Padding" Value="7,8" />
+                  <Setter Property="BorderBrush" Value="#2C3745" />
+                </Style>
+                <Style TargetType="DataGridCell">
+                  <Setter Property="Padding" Value="5,3" />
+                  <Setter Property="BorderThickness" Value="0" />
+                  <Setter Property="VerticalContentAlignment" Value="Center" />
+                  <Style.Triggers>
+                    <Trigger Property="IsSelected" Value="True">
+                      <Setter Property="Background" Value="#26394A" />
+                      <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+                    </Trigger>
+                  </Style.Triggers>
+                </Style>
+              </DataGrid.Resources>
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="#" Binding="{Binding PositionDisplay}" Width="36" />
+                <DataGridTemplateColumn Header="MEDIA" Width="*">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="43" />
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Image Source="{Binding ThumbnailPath, Converter={StaticResource MediaThumbnailConverter}}"
+                               Width="38"
+                               Height="30"
+                               Stretch="UniformToFill" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="5,0,2,0">
+                          <TextBlock Text="{Binding DisplayNameSnapshot}" FontSize="10" TextTrimming="CharacterEllipsis" ToolTip="{Binding FilePathSnapshot}" />
+                          <TextBlock Text="{Binding EffectiveDurationDisplay}"
+                                     Foreground="{StaticResource SecondaryTextBrush}"
+                                     FontSize="8" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="2"
+                                   Text="MISSING"
+                                   Foreground="#FF8993"
+                                   FontSize="8"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center">
+                          <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                              <Setter Property="Visibility" Value="Collapsed" />
+                              <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsMissing}" Value="True">
+                                  <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                              </Style.Triggers>
+                            </Style>
+                          </TextBlock.Style>
+                        </TextBlock>
+                      </Grid>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="TRANSITION" Binding="{Binding Transition}" Width="75" />
+                <DataGridTextColumn Header="FORMAT" Binding="{Binding Format}" Width="55" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </Grid>
+        </Border>
+
+        <Border Grid.Row="1"
+                Background="{StaticResource PanelBrush}"
+                BorderBrush="{StaticResource PanelBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="10"
+                Margin="0,9,0,0">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="110" />
+              <ColumnDefinition Width="110" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Margin="0,0,8,0">
+              <TextBlock Text="ITEM DURATION (SECONDS)"
+                         Foreground="{StaticResource SecondaryTextBrush}"
+                         FontSize="8"
+                         FontWeight="Bold"
+                         Margin="0,0,0,4" />
+              <TextBox Text="{Binding ItemDurationSeconds, UpdateSourceTrigger=PropertyChanged}"
+                       ToolTip="Blank uses source duration; set an image hold time here" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="0,0,8,0">
+              <TextBlock Text="TRANSITION"
+                         Foreground="{StaticResource SecondaryTextBrush}"
+                         FontSize="8"
+                         FontWeight="Bold"
+                         Margin="0,0,0,4" />
+              <ComboBox ItemsSource="{Binding TransitionOptions}"
+                        SelectedItem="{Binding SelectedTransition}"
+                        Background="#10151C"
+                        Foreground="{StaticResource PrimaryTextBrush}"
+                        BorderBrush="{StaticResource PanelBorderBrush}"
+                        Padding="4" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Margin="0,0,8,0">
+              <TextBlock Text="INCOMING FADE SECONDS"
+                         Foreground="{StaticResource SecondaryTextBrush}"
+                         FontSize="8"
+                         FontWeight="Bold"
+                         Margin="0,0,0,4" />
+              <TextBox Text="{Binding TransitionDurationSeconds, UpdateSourceTrigger=PropertyChanged}"
+                       IsEnabled="{Binding SelectedTransition, Converter={StaticResource EnumEqualsConverter}, ConverterParameter=Fade}"
+                       ToolTip="Use 0 for a cut; a fade must be greater than zero" />
+            </StackPanel>
+            <Border Grid.Column="3"
+                    Background="#202833"
+                    CornerRadius="4"
+                    Padding="7,4"
+                    Margin="0,12,8,0">
+              <TextBlock Text="CONFIG ONLY"
+                         Foreground="{StaticResource SecondaryTextBrush}"
+                         FontSize="8"
+                         FontWeight="Bold"
+                         VerticalAlignment="Center" />
+            </Border>
+            <Button Grid.Column="4"
+                    Content="Save item settings"
+                    Style="{StaticResource ToolButtonStyle}"
+                    Command="{Binding SaveItemSettingsCommand}"
+                    Margin="0"
+                    VerticalAlignment="Bottom" />
+          </Grid>
+        </Border>
+
+        <TextBlock Grid.Row="2"
+                   Text="Drag rows to reorder. Item holds and transitions are saved for a future Playout Engine; no media is played here."
+                   Foreground="{StaticResource SecondaryTextBrush}"
+                   FontSize="9"
+                   TextWrapping="Wrap"
+                   Margin="1,7,0,0" />
+      </Grid>
+    </Grid>
+
+    <StackPanel Grid.Row="2" Margin="0,9,0,0">
+      <TextBlock Text="{Binding StatusMessage}"
+                 Foreground="{StaticResource SecondaryTextBrush}"
+                 FontSize="10"
+                 TextWrapping="Wrap" />
+      <Border Background="#3A2025"
+              BorderBrush="#704149"
+              BorderThickness="1"
+              CornerRadius="5"
+              Padding="8"
+              Margin="0,5,0,0">
+        <TextBlock Text="{Binding ErrorMessage}"
+                   Foreground="#FFC2C7"
+                   FontSize="10"
+                   TextWrapping="Wrap" />
+        <Border.Style>
+          <Style TargetType="Border">
+            <Setter Property="Visibility" Value="Visible" />
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding ErrorMessage}" Value="{x:Null}">
+                <Setter Property="Visibility" Value="Collapsed" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </Border.Style>
+      </Border>
+    </StackPanel>
+  </Grid>
+</UserControl>

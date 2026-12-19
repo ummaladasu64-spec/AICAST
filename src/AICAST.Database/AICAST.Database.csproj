@@ -5,6 +5,7 @@
   <ItemGroup>
     <ProjectReference Include="..\AICAST.Core\AICAST.Core.csproj" />
     <ProjectReference Include="..\AICAST.Media\AICAST.Media.csproj" />
+    <ProjectReference Include="..\AICAST.Playlist\AICAST.Playlist.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />

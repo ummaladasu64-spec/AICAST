@@ -96,7 +96,11 @@
         </StackPanel>
         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
           <Ellipse Width="8" Height="8" Fill="{StaticResource AccentBrush}" Margin="0,0,8,0" />
-          <TextBlock Text="MEDIA MANAGER · PHASE 2" FontSize="11" FontWeight="Bold" />
+          <TextBlock Text="{Binding SelectedModule.Name}" FontSize="11" FontWeight="Bold" />
+          <TextBlock Text="{Binding SelectedModule.Phase, StringFormat=  ·  PHASE {0}}"
+                     Foreground="{StaticResource SecondaryTextBrush}"
+                     FontSize="10"
+                     Margin="6,0,0,0" />
           <Border Background="#202833" CornerRadius="4" Padding="9,5" Margin="18,0,0,0">
             <TextBlock Text="PROGRAM OUTPUT  ·  NOT CONFIGURED"
                        Foreground="{StaticResource SecondaryTextBrush}"
@@ -249,7 +253,7 @@
             </StackPanel>
           </Border>
 
-          <views:MediaManagerView DataContext="{Binding MediaManager}" Visibility="Collapsed">
+          <views:MediaManagerView DataContext="{Binding MediaManager}">
             <views:MediaManagerView.Style>
               <Style TargetType="UserControl">
                 <Setter Property="Visibility" Value="Collapsed" />
@@ -261,6 +265,19 @@
               </Style>
             </views:MediaManagerView.Style>
           </views:MediaManagerView>
+
+          <views:PlaylistManagerView DataContext="{Binding PlaylistManager}">
+            <views:PlaylistManagerView.Style>
+              <Style TargetType="UserControl">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding DataContext.IsPlaylistManagerSelected, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </views:PlaylistManagerView.Style>
+          </views:PlaylistManagerView>
 
           <Border Background="{StaticResource PanelBrush}"
                   BorderBrush="{StaticResource PanelBorderBrush}"
@@ -276,6 +293,9 @@
                     <Setter Property="Visibility" Value="Collapsed" />
                   </DataTrigger>
                   <DataTrigger Binding="{Binding IsMediaManagerSelected}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                  </DataTrigger>
+                  <DataTrigger Binding="{Binding IsPlaylistManagerSelected}" Value="True">
                     <Setter Property="Visibility" Value="Collapsed" />
                   </DataTrigger>
                 </Style.Triggers>
@@ -300,7 +320,7 @@
                              FontWeight="Bold" />
                 </StackPanel>
               </Border>
-              <TextBlock Text="This workspace is scheduled for a later development phase. Its implementation will be added to this module without enabling live output prematurely."
+              <TextBlock Text="This workspace is scheduled for a later development phase. It will be implemented without enabling live output prematurely."
                          Foreground="{StaticResource SecondaryTextBrush}"
                          TextWrapping="Wrap"
                          FontSize="13"

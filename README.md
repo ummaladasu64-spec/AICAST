@@ -4,11 +4,11 @@ AICAST is a modular Windows WPF foundation for professional stadium and broadcas
 
 The solution targets .NET 10 LTS.
 
-## Phase 1 and Phase 2
+## Phase 1, Phase 2, and Phase 3
 
-Phase 1 created the solution structure, shared module navigation catalogue, dark control-room dashboard, and Windows CI build. Phase 2 adds a working media library with SQLite persistence, recursive folder import, metadata, search/filter, categories, missing-file checks, and safe library-only rename/removal. See [the Media Manager guide](documentation/media-manager.md).
+Phase 1 created the solution structure, shared module navigation catalogue, dark control-room dashboard, and Windows CI build. Phase 2 added a SQLite-backed media library with recursive folder import, metadata, search/filter, categories, missing-file checks, and safe library-only rename/removal. Phase 3 adds saved playlists, ordering, repeat/transition settings, and JSON import/export connected to that library. See the [Media Manager guide](documentation/media-manager.md) and [Playlist Manager guide](documentation/playlist-manager.md).
 
-Live playout, video playback, and screen output are not implemented.
+Live playout, video playback, and screen output are not implemented; playlist repeat and transition settings are configuration for the future Playout Engine only.
 
 See [the architecture overview](documentation/architecture.md) and [mobile development workflow](documentation/mobile-development.md).
 

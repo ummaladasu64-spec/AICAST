@@ -15,5 +15,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\AICAST.Database\AICAST.Database.csproj" />
     <ProjectReference Include="..\..\src\AICAST.Media\AICAST.Media.csproj" />
+    <ProjectReference Include="..\..\src\AICAST.Playlist\AICAST.Playlist.csproj" />
   </ItemGroup>
 </Project>

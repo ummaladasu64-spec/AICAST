@@ -11,5 +11,6 @@
     <ProjectReference Include="..\AICAST.Core\AICAST.Core.csproj" />
     <ProjectReference Include="..\AICAST.Database\AICAST.Database.csproj" />
     <ProjectReference Include="..\AICAST.Media\AICAST.Media.csproj" />
+    <ProjectReference Include="..\AICAST.Playlist\AICAST.Playlist.csproj" />
   </ItemGroup>
 </Project>
