@@ -42,6 +42,7 @@ public sealed class SqlitePlaylistRepositoryTests
         await using var connection = new SqliteConnection(new SqliteConnectionStringBuilder
         {
             DataSource = database.DatabasePath,
+            Pooling = false,
             ForeignKeys = true
         }.ToString());
         await connection.OpenAsync();
@@ -132,7 +133,8 @@ public sealed class SqlitePlaylistRepositoryTests
         Assert.True(retainedReference.IsMissing);
         await using var connection = new SqliteConnection(new SqliteConnectionStringBuilder
         {
-            DataSource = database.DatabasePath
+            DataSource = database.DatabasePath,
+            Pooling = false
         }.ToString());
         await connection.OpenAsync();
         await using var command = connection.CreateCommand();
